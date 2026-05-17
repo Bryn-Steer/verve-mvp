@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verve-ai-worker"
+version = "0.1.0"
+description = "Verve MVP AI processing worker"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "boto3>=1.35.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["worker*"]

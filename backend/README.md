@@ -98,8 +98,32 @@ curl -s -X POST http://localhost:8000/v1/auth/login \
 ```bash
 cd backend
 source .venv/bin/activate
-pytest
+alembic upgrade head
+pytest -v
 ```
+
+## Run the AI worker (Sprint 5+)
+
+In a **second terminal**, with Docker Compose and migrations running:
+
+```bash
+cd ai-worker
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ../backend
+pip install -e .
+export $(grep -v '^#' ../backend/.env | xargs)   # load DATABASE_URL, SQS_* etc.
+
+python -m worker
+```
+
+One-shot (process available queue messages then exit):
+
+```bash
+WORKER_ONCE=true python -m worker
+```
+
+See [ai-worker/README.md](../ai-worker/README.md) for details.
 
 ## Project layout
 

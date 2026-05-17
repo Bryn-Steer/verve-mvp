@@ -58,3 +58,10 @@ class MediaFileUploadStatus(str, enum.Enum):
     UPLOADING = "uploading"
     COMPLETE = "complete"
     FAILED = "failed"
+
+
+class AnalysisJobStatus(str, enum.Enum):
+    QUEUED = "queued"
+    PROCESSING = "processing"
+    COMPLETED = "completed"
+    FAILED = "failed"

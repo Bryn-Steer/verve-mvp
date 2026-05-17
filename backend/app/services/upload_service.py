@@ -7,8 +7,9 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.enum_utils import enum_value
 from app.core.exceptions import forbidden, incomplete_upload, invalid_session_state, not_found
-from app.models import MediaFile, Session, User
+from app.models import AnalysisJob, MediaFile, Session, User
 from app.models.enums import (
+    AnalysisJobStatus,
     MediaFileType,
     MediaFileUploadStatus,
     ProcessingStatus,
@@ -169,6 +170,18 @@ def complete_upload(
         (m for m in all_media if enum_value(m.file_type) == enum_value(MediaFileType.ROAD_VIDEO)),
         all_media[0] if all_media else None,
     )
+    now = datetime.now(UTC)
+    db.add(
+        AnalysisJob(
+            session_id=session.id,
+            media_file_id=primary_media.id if primary_media else None,
+            status=AnalysisJobStatus.QUEUED,
+            processing_version=settings.pipeline_version,
+            queued_at=now,
+        )
+    )
+    db.flush()
+
     queue_service.enqueue_processing_job(
         session.id,
         primary_media.id if primary_media else None,

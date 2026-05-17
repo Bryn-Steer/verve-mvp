@@ -14,8 +14,9 @@ from app.schemas.session import (
     SessionEndResponse,
     SessionListItem,
 )
+from app.schemas.analysis import SessionAnalysisResponse
 from app.schemas.upload import UploadCompleteRequest, UploadCompleteResponse, UploadInitRequest, UploadInitResponse
-from app.services import session_service, upload_service
+from app.services import analysis_service, session_service, upload_service
 
 router = APIRouter(prefix="/sessions", tags=["sessions"])
 
@@ -99,3 +100,12 @@ def upload_complete(
     result = upload_service.complete_upload(db, current_user, session_id, body)
     db.commit()
     return result
+
+
+@router.get("/{session_id}/analysis", response_model=SessionAnalysisResponse)
+def get_session_analysis(
+    session_id: UUID,
+    db: DbSession,
+    current_user: StaffUser,
+) -> SessionAnalysisResponse:
+    return analysis_service.get_session_analysis(db, current_user, session_id)

@@ -73,3 +73,12 @@ class Session(Base, TimestampMixin):
         back_populates="session",
         cascade="all, delete-orphan",
     )
+    analysis_jobs: Mapped[list["AnalysisJob"]] = relationship(
+        back_populates="session",
+        cascade="all, delete-orphan",
+    )
+    summary: Mapped["SessionSummary | None"] = relationship(
+        back_populates="session",
+        uselist=False,
+        cascade="all, delete-orphan",
+    )
