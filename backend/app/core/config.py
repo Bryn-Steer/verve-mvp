@@ -44,6 +44,10 @@ class Settings(BaseSettings):
     jwt_algorithm: str = Field(default="HS256", alias="JWT_ALGORITHM")
     jwt_expire_seconds: int = Field(default=28800, alias="JWT_EXPIRE_SECONDS")
 
+    presign_expiry_seconds: int = Field(default=900, alias="PRESIGN_EXPIRY_SECONDS")
+    pipeline_version: str = Field(default="1.0.0", alias="PIPELINE_VERSION")
+    sqs_queue_name: str = Field(default="verve-sessions", alias="SQS_QUEUE_NAME")
+
     @computed_field  # type: ignore[prop-decorator]
     @property
     def is_local(self) -> bool:

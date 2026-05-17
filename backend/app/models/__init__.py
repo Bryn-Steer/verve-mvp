@@ -4,12 +4,15 @@ from app.models.enums import (
     ConsentMethod,
     ConsentRecordStatus,
     ConsentStatus,
+    MediaFileType,
+    MediaFileUploadStatus,
     ProcessingStatus,
     SessionStatus,
     UploadStatus,
     UserRole,
 )
 from app.models.learner_profile import LearnerProfile
+from app.models.media_file import MediaFile
 from app.models.session import Session
 from app.models.user import User
 from app.models.vehicle import Vehicle
@@ -21,6 +24,9 @@ __all__ = [
     "ConsentStatus",
     "DrivingSchool",
     "LearnerProfile",
+    "MediaFile",
+    "MediaFileType",
+    "MediaFileUploadStatus",
     "ProcessingStatus",
     "Session",
     "SessionStatus",

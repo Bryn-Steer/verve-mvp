@@ -69,3 +69,7 @@ class Session(Base, TimestampMixin):
         foreign_keys=[instructor_id],
     )
     vehicle: Mapped["Vehicle"] = relationship(back_populates="sessions")
+    media_files: Mapped[list["MediaFile"]] = relationship(
+        back_populates="session",
+        cascade="all, delete-orphan",
+    )

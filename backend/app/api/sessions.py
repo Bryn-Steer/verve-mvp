@@ -3,7 +3,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Query, status
 
-from app.api.deps import DbSession, StaffUser
+from app.api.deps import CurrentUser, DbSession, StaffUser
 from app.models.enums import SessionStatus
 from app.schemas.common import PaginatedResponse
 from app.schemas.session import (
@@ -14,7 +14,8 @@ from app.schemas.session import (
     SessionEndResponse,
     SessionListItem,
 )
-from app.services import session_service
+from app.schemas.upload import UploadCompleteRequest, UploadCompleteResponse, UploadInitRequest, UploadInitResponse
+from app.services import session_service, upload_service
 
 router = APIRouter(prefix="/sessions", tags=["sessions"])
 
@@ -72,5 +73,29 @@ def end_session(
 ) -> SessionEndResponse:
     payload = body or SessionEnd()
     result = session_service.end_session(db, current_user, session_id, payload)
+    db.commit()
+    return result
+
+
+@router.post("/{session_id}/upload-init", response_model=UploadInitResponse)
+def upload_init(
+    session_id: UUID,
+    body: UploadInitRequest,
+    db: DbSession,
+    current_user: CurrentUser,
+) -> UploadInitResponse:
+    result = upload_service.init_upload(db, current_user, session_id, body)
+    db.commit()
+    return result
+
+
+@router.patch("/{session_id}/upload-complete", response_model=UploadCompleteResponse)
+def upload_complete(
+    session_id: UUID,
+    body: UploadCompleteRequest,
+    db: DbSession,
+    current_user: CurrentUser,
+) -> UploadCompleteResponse:
+    result = upload_service.complete_upload(db, current_user, session_id, body)
     db.commit()
     return result

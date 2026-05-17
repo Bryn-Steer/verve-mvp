@@ -98,3 +98,9 @@ def can_access_session(user: User, session: Session) -> bool:
 def ensure_instructor_owns_learner(user: User, learner: LearnerProfile) -> None:
     if is_instructor(user) and learner.instructor_id != user.id:
         raise forbidden()
+
+
+def ensure_session_instructor(user: User, session: Session) -> None:
+    """Upload endpoints require the instructor assigned to the session."""
+    if session.instructor_id != user.id:
+        raise forbidden()

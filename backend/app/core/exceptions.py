@@ -76,3 +76,11 @@ def school_mismatch() -> APIError:
         code="SCHOOL_MISMATCH",
         message="Learner and vehicle must belong to the same driving school.",
     )
+
+
+def incomplete_upload(message: str = "All required files must be uploaded before completing.") -> APIError:
+    return APIError(
+        status_code=status.HTTP_409_CONFLICT,
+        code="INCOMPLETE_UPLOAD",
+        message=message,
+    )

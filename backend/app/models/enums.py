@@ -45,3 +45,16 @@ class ProcessingStatus(str, enum.Enum):
     RUNNING = "running"
     COMPLETE = "complete"
     FAILED = "failed"
+
+
+class MediaFileType(str, enum.Enum):
+    ROAD_VIDEO = "road_video"
+    CABIN_VIDEO = "cabin_video"
+    TELEMETRY_JSON = "telemetry_json"
+
+
+class MediaFileUploadStatus(str, enum.Enum):
+    PENDING = "pending"
+    UPLOADING = "uploading"
+    COMPLETE = "complete"
+    FAILED = "failed"
